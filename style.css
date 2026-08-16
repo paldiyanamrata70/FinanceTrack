@@ -58,14 +58,13 @@ body {
 .container {
   width: 100%;
   max-width: 1120px;
-
   margin: 0 auto;
+  padding: 0 20px 0 calc(var(--sidebar-width) + 20px);
+  transition: padding-left 0.25s ease;
+}
 
-  padding:
-    0
-    20px
-    0
-    calc(var(--sidebar-width) + 20px);
+body.sidebar-closed .container {
+  padding-left: 20px;
 }
 
 
@@ -199,14 +198,15 @@ body {
 
 .header {
   background: var(--card);
-
   border-bottom: 1px solid var(--line);
-
   padding: 18px 0;
-
   margin-bottom: 32px;
-
   margin-left: var(--sidebar-width);
+  transition: margin-left 0.25s ease;
+}
+
+body.sidebar-closed .header {
+  margin-left: 0;
 }
 
 
@@ -238,7 +238,22 @@ body {
 
 
 .sidebar-toggle {
-  display: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+}
+
+body.sidebar-closed .sidebar {
+  transform: translateX(-100%);
+}
+
+body.sidebar-closed .container {
+  padding-left: 20px;
+}
+
+body.sidebar-closed .header {
+  margin-left: 0;
 }
 
 
