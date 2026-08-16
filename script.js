@@ -495,6 +495,10 @@
   budgets = load(BUDGET_KEY, {});
   selectedMonth = load(MONTH_KEY, null) || todayISO().slice(0, 7);
 
-  renderAll();
+  if (!/^\d{4}-\d{2}$/.test(selectedMonth)) {
+    selectedMonth = todayISO().slice(0, 7);
+  }
+
   bindEvents();
+  try { renderAll(); } catch (e) { console.warn("FinTrack: render error", e); }
 })();
