@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>FinTrack — Simple Personal Expense Tracker</title>
+
+    <meta
+      name="description"
+      content="FinTrack is a clean, minimal expense tracker: log income and expenses, set category budgets and view analytics."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+      <div class="logo">
+        <span class="logo__mark">F</span>
+        <span class="logo__text">FinTrack</span>
+      </div>
+
+      <div class="sidebar__heading">
+        Monthly Reports
+      </div>
+
+      <nav
+        class="sidebar__nav"
+        id="monthNav"
+        aria-label="Monthly reports"
+      ></nav>
+
+    </aside>
+
+
+    <!-- HEADER -->
+    <header class="header">
+
+      <div class="container header__inner">
+
+        <div class="header__left">
+
+          <button
+            type="button"
+            class="btn btn--ghost sidebar-toggle"
+            id="sidebarToggle"
+            aria-label="Toggle sidebar"
+            aria-expanded="true"
+          >
+            ☰
+          </button>
+
+          <div class="logo header__logo">
+
+            <span class="logo__mark">F</span>
+
+            <span class="logo__text">
+              FinTrack
+            </span>
+
+          </div>
+
+        </div>
+
+        <p
+          class="header__date"
+          id="currentMonth"
+        >
+          —
+        </p>
+
+      </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="container">
+
+      <!-- OVERVIEW -->
+      <section
+        class="grid grid--2"
+        aria-label="Overview"
+      >
+
+        <article class="card stat stat--income">
+
+          <p class="stat__label">
+            Total Income
+          </p>
+
+          <p
+            class="stat__value"
+            id="totalIncome"
+          >
+            ₹0.00
+          </p>
+
+        </article>
+
+
+        <article class="card stat stat--expense">
+
+          <p class="stat__label">
+            Total Expense
+          </p>
+
+          <p
+            class="stat__value"
+            id="totalExpense"
+          >
+            ₹0.00
+          </p>
+
+        </article>
+
+      </section>
+
+
+      <!-- ADD TRANSACTION -->
+      <section class="card">
+
+        <div class="card__head">
+
+          <h2
+            class="card__title"
+            id="formTitle"
+          >
+            Add Transaction
+          </h2>
+
+          <button
+            type="button"
+            class="btn btn--ghost hidden"
+            id="cancelEdit"
+          >
+            Cancel edit
+          </button>
+
+        </div>
+
+
+        <form
+          id="txForm"
+          class="form"
+          novalidate
+        >
+
+          <input
+            type="hidden"
+            id="txId"
+          />
+
+
+          <div class="field">
+
+            <label for="type">
+              Type
+            </label>
+
+            <select
+              id="type"
+              required
+            >
+
+              <option value="income">
+                Income
+              </option>
+
+              <option
+                value="expense"
+                selected
+              >
+                Expense
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="amount">
+              Amount
+            </label>
+
+            <input
+              type="number"
+              id="amount"
+              step="0.01"
+              min="0.01"
+              placeholder="0.00"
+              required
+            />
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="category">
+              Category
+            </label>
+
+            <input
+              type="text"
+              id="category"
+              list="categoryList"
+              placeholder="e.g. Groceries"
+              required
+            />
+
+            <datalist id="categoryList"></datalist>
+
+          </div>
+
+
+          <div class="field">
+
+            <label for="date">
+              Date
+            </label>
+
+            <input
+              type="date"
+              id="date"
+              required
+            />
+
+          </div>
+
+
+          <div class="field field--wide">
+
+            <label for="note">
+              Note
+            </label>
+
+            <input
+              type="text"
+              id="note"
+              placeholder="Optional note"
+            />
+
+          </div>
+
+
+          <div class="field field--action">
+
+            <button
+              type="submit"
+              class="btn btn--primary"
+              id="submitBtn"
+            >
+              Add Transaction
+            </button>
+
+          </div>
+
+
+          <p
+            class="form__error hidden"
+            id="formError"
+          ></p>
+
+        </form>
+
+      </section>
+
+
+      <!-- TRANSACTIONS -->
+      <section class="card">
+
+        <div class="card__head">
+
+          <h2 class="card__title">
+            Transactions
+          </h2>
+
+          <button
+            type="button"
+            class="btn btn--soft"
+            id="exportBtn"
+          >
+            View as PDF
+          </button>
+
+        </div>
+
+
+        <div class="table-wrap">
+
+          <table class="table">
+
+            <thead>
+
+              <tr>
+
+                <th>
+                  Date
+                </th>
+
+                <th>
+                  Category
+                </th>
+
+                <th>
+                  Note
+                </th>
+
+                <th class="ta-right">
+                  Amount
+                </th>
+
+                <th class="ta-right">
+                  Actions
+                </th>
+
+              </tr>
+
+            </thead>
+
+
+            <tbody id="txBody"></tbody>
+
+          </table>
+
+        </div>
+
+
+        <p
+          class="empty hidden"
+          id="txEmpty"
+        >
+          No transactions for this month.
+        </p>
+
+      </section>
+
+
+      <!-- ANALYTICS -->
+      <section
+        class="grid grid--2"
+        aria-label="Analytics"
+      >
+
+        <article class="card">
+
+          <h2 class="card__title">
+            Expense by Category
+          </h2>
+
+          <div class="chart-box">
+
+            <canvas id="pieChart"></canvas>
+
+            <p
+              class="chart-fallback hidden"
+              id="pieFallback"
+            >
+              No expenses yet.
+            </p>
+
+          </div>
+
+        </article>
+
+
+        <article class="card">
+
+          <h2 class="card__title">
+            Last 6 Months: Income vs Expense
+          </h2>
+
+          <div class="chart-box">
+
+            <canvas id="barChart"></canvas>
+
+            <p
+              class="chart-fallback hidden"
+              id="barFallback"
+            >
+              No data yet.
+            </p>
+
+          </div>
+
+        </article>
+
+      </section>
+
+
+      <!-- BUDGETS -->
+      <section class="card">
+
+        <div class="card__head">
+
+          <h2 class="card__title">
+            Monthly Budgets
+          </h2>
+
+          <span class="hint">
+            Based on this month's spending
+          </span>
+
+        </div>
+
+
+        <div
+          id="budgetList"
+          class="budgets"
+        ></div>
+
+
+        <p
+          class="empty hidden"
+          id="budgetEmpty"
+        >
+          Add an expense with a category to start setting budgets.
+        </p>
+
+      </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+      <p>
+        FinTrack — your data stays in this browser.
+      </p>
+
+    </footer>
+
+
+    <!-- CHART.JS -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- APP -->
+    <script src="./script.js"></script>
+
+  </body>
+</html>
