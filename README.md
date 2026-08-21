@@ -6,7 +6,7 @@ A clean, minimal expense tracker built with plain HTML, CSS, and JavaScript. No 
 
 > All transactions and budgets are stored in your browser's LocalStorage. Your data stays on your device and will be available even if you reopen the app after months.
 
-Live Demo: **finance-track-liart.vercel.app**
+Live Demo: **[finance-track-liart.vercel.app](https://finance-track-liart.vercel.app/)**
 
 ## Features ✨💵
 
